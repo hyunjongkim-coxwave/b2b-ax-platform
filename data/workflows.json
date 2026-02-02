@@ -1,0 +1,72 @@
+[
+  {
+    "id": "wf-001",
+    "title": "영업 리드 자동 분류",
+    "description": "인입된 영업 리드를 AI로 자동 분류하고 우선순위를 부여",
+    "providingUser": "김민수",
+    "domainOwner": "박지영",
+    "department": "영업팀",
+    "status": "deployed",
+    "riskLevel": "low",
+    "createdAt": "2025-01-15T09:00:00Z",
+    "updatedAt": "2025-01-30T14:30:00Z",
+    "lastModified": "2025-01-30T14:30:00Z",
+    "version": "1.2.0"
+  },
+  {
+    "id": "wf-002",
+    "title": "계약서 리뷰 자동화",
+    "description": "계약서를 AI가 검토하고 리스크 요소를 추출",
+    "providingUser": "이서준",
+    "domainOwner": "최유진",
+    "department": "법무팀",
+    "status": "deployed",
+    "riskLevel": "high",
+    "createdAt": "2025-01-10T10:00:00Z",
+    "updatedAt": "2025-01-28T16:45:00Z",
+    "lastModified": "2025-01-28T16:45:00Z",
+    "version": "2.0.1"
+  },
+  {
+    "id": "wf-003",
+    "title": "고객 문의 자동 응답",
+    "description": "고객 문의를 분석하고 자동으로 답변 생성",
+    "providingUser": "정하은",
+    "domainOwner": "강민호",
+    "department": "고객지원팀",
+    "status": "development",
+    "riskLevel": "medium",
+    "createdAt": "2025-02-01T08:00:00Z",
+    "updatedAt": "2025-02-01T12:00:00Z",
+    "lastModified": "2025-02-01T12:00:00Z",
+    "version": "0.3.0"
+  },
+  {
+    "id": "wf-004",
+    "title": "재고 최적화 분석",
+    "description": "판매 데이터를 분석하여 최적 재고 수준 제안",
+    "providingUser": "김민수",
+    "domainOwner": "송지훈",
+    "department": "물류팀",
+    "status": "deployed",
+    "riskLevel": "low",
+    "createdAt": "2025-01-20T11:00:00Z",
+    "updatedAt": "2025-01-29T15:20:00Z",
+    "lastModified": "2025-01-29T15:20:00Z",
+    "version": "1.5.2"
+  },
+  {
+    "id": "wf-005",
+    "title": "HR 문서 자동 분류",
+    "description": "인사 관련 문서를 자동으로 분류하고 태깅",
+    "providingUser": "이서준",
+    "domainOwner": "윤서아",
+    "department": "인사팀",
+    "status": "development",
+    "riskLevel": "medium",
+    "createdAt": "2025-01-25T09:30:00Z",
+    "updatedAt": "2025-02-01T10:15:00Z",
+    "lastModified": "2025-02-01T10:15:00Z",
+    "version": "0.5.0"
+  }
+]

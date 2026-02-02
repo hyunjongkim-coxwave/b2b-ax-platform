@@ -1,0 +1,154 @@
+[
+  {
+    "id": "audit-001",
+    "timestamp": "2025-01-30T14:30:15Z",
+    "workflowId": "wf-001",
+    "workflowName": "영업 리드 자동 분류",
+    "actionType": "query_execution",
+    "user": "박지영",
+    "details": "CRM 데이터베이스에서 신규 리드 1,234건 조회",
+    "metadata": {
+      "query": "SELECT * FROM leads WHERE created_at > '2025-01-30' AND status = 'new'",
+      "rowCount": 1234,
+      "executionTime": "0.45s"
+    },
+    "severity": "info"
+  },
+  {
+    "id": "audit-002",
+    "timestamp": "2025-01-30T10:15:00Z",
+    "workflowId": "wf-002",
+    "workflowName": "계약서 리뷰 자동화",
+    "actionType": "approval",
+    "user": "최유진",
+    "details": "AI가 검토한 계약서에 대한 최종 승인",
+    "metadata": {
+      "contractId": "contract-789",
+      "riskScore": 15,
+      "approvalLevel": "팀장"
+    },
+    "severity": "info"
+  },
+  {
+    "id": "audit-003",
+    "timestamp": "2025-01-29T16:20:00Z",
+    "workflowId": "wf-002",
+    "workflowName": "계약서 리뷰 자동화",
+    "actionType": "rollback",
+    "user": "이서준",
+    "details": "버전 1.9.0으로 롤백 (테스트 실패로 인한 긴급 복구)",
+    "metadata": {
+      "fromVersion": "2.0.0",
+      "toVersion": "1.9.0",
+      "reason": "Production test failure - PII masking error"
+    },
+    "severity": "warning"
+  },
+  {
+    "id": "audit-004",
+    "timestamp": "2025-01-29T14:05:00Z",
+    "workflowId": "wf-002",
+    "workflowName": "계약서 리뷰 자동화",
+    "actionType": "policy_violation",
+    "user": "system",
+    "details": "PII 데이터 접근 정책 위반 감지",
+    "metadata": {
+      "policyId": "pol-003",
+      "policyName": "PII 데이터 보호 정책",
+      "violationType": "unauthorized_access",
+      "blockedAction": "계약서 조회 시도"
+    },
+    "severity": "error"
+  },
+  {
+    "id": "audit-005",
+    "timestamp": "2025-01-28T16:45:00Z",
+    "workflowId": "wf-002",
+    "workflowName": "계약서 리뷰 자동화",
+    "actionType": "deployment",
+    "user": "이서준",
+    "details": "버전 2.0.1 배포 완료",
+    "metadata": {
+      "toVersion": "2.0.1",
+      "deploymentUrl": "https://workflow.example.com/wf-002",
+      "approvedBy": "최유진"
+    },
+    "severity": "info"
+  },
+  {
+    "id": "audit-006",
+    "timestamp": "2025-01-27T11:30:00Z",
+    "workflowId": "wf-001",
+    "workflowName": "영업 리드 자동 분류",
+    "actionType": "api_call",
+    "user": "system",
+    "details": "CRM API 호출",
+    "metadata": {
+      "endpoint": "https://api.crm.example.com/leads",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTime": "1.2s"
+    },
+    "severity": "info"
+  },
+  {
+    "id": "audit-007",
+    "timestamp": "2025-01-26T09:15:00Z",
+    "workflowId": "wf-001",
+    "workflowName": "영업 리드 자동 분류",
+    "actionType": "config_change",
+    "user": "김민수",
+    "details": "자동 저장 간격 변경",
+    "metadata": {
+      "configField": "autoSaveInterval",
+      "oldValue": 60,
+      "newValue": 300
+    },
+    "severity": "info"
+  },
+  {
+    "id": "audit-008",
+    "timestamp": "2025-01-25T15:20:00Z",
+    "workflowId": "wf-003",
+    "workflowName": "고객 문의 자동 응답",
+    "actionType": "query_execution",
+    "user": "강민호",
+    "details": "FAQ 데이터베이스 조회",
+    "metadata": {
+      "query": "SELECT * FROM faq WHERE category = '배송'",
+      "rowCount": 45,
+      "executionTime": "0.12s"
+    },
+    "severity": "info"
+  },
+  {
+    "id": "audit-009",
+    "timestamp": "2025-01-24T13:40:00Z",
+    "workflowId": "wf-002",
+    "workflowName": "계약서 리뷰 자동화",
+    "actionType": "file_access",
+    "user": "최유진",
+    "details": "계약서 파일 읽기",
+    "metadata": {
+      "filePath": "/contracts/2025/contract-789.pdf",
+      "fileSize": 2458963,
+      "accessType": "read"
+    },
+    "severity": "info"
+  },
+  {
+    "id": "audit-010",
+    "timestamp": "2025-01-23T10:00:00Z",
+    "workflowId": "wf-001",
+    "workflowName": "영업 리드 자동 분류",
+    "actionType": "rejection",
+    "user": "박지영",
+    "details": "자동 분류 결과 검토 후 반려",
+    "metadata": {
+      "leadId": "lead-5678",
+      "reason": "분류 기준 미달",
+      "reassignedTo": "manual_review"
+    },
+    "severity": "warning"
+  }
+]

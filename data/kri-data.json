@@ -1,0 +1,42 @@
+{
+  "riskyQueries": [
+    { "date": "01/24", "count": 3 },
+    { "date": "01/25", "count": 5 },
+    { "date": "01/26", "count": 2 },
+    { "date": "01/27", "count": 4 },
+    { "date": "01/28", "count": 1 },
+    { "date": "01/29", "count": 6 },
+    { "date": "01/30", "count": 3 },
+    { "date": "01/31", "count": 2 },
+    { "date": "02/01", "count": 1 }
+  ],
+  "autoApprovalErrors": [
+    { "month": "7월", "rate": 3.2 },
+    { "month": "8월", "rate": 3.0 },
+    { "month": "9월", "rate": 2.8 },
+    { "month": "10월", "rate": 2.7 },
+    { "month": "11월", "rate": 2.6 },
+    { "month": "12월", "rate": 2.5 },
+    { "month": "1월", "rate": 2.3 }
+  ],
+  "rollbacks": [
+    {
+      "workflow": "계약서 리뷰",
+      "count": 3
+    },
+    {
+      "workflow": "고객 문의",
+      "count": 1
+    },
+    {
+      "workflow": "영업 리드",
+      "count": 2
+    }
+  ],
+  "summary": {
+    "totalRiskyQueries": 27,
+    "avgAutoApprovalErrorRate": 2.7,
+    "totalRollbacks": 6,
+    "activeWorkflows": 5
+  }
+}

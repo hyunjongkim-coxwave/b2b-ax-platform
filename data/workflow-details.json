@@ -1,0 +1,353 @@
+{
+  "wf-001": {
+    "id": "wf-001",
+    "title": "영업 리드 자동 분류",
+    "description": "인입된 영업 리드를 AI로 자동 분류하고 우선순위를 부여",
+    "providingUser": "김민수",
+    "domainOwner": "박지영",
+    "department": "영업팀",
+    "status": "deployed",
+    "riskLevel": "low",
+    "createdAt": "2025-01-15T09:00:00Z",
+    "updatedAt": "2025-01-30T14:30:00Z",
+    "lastModified": "2025-01-30T14:30:00Z",
+    "version": "1.2.0",
+    "purpose": "영업 효율 향상 및 리드 전환율 증대",
+    "kpi": "리드 전환율 20% 향상",
+    "dataSources": ["CRM API", "영업 스프레드시트"],
+    "rubric": "정확도 90% 이상, 처리 시간 5초 이내",
+    "stats": {
+      "totalRuns": 1523,
+      "successRate": 98.5,
+      "avgResponseTime": "2.3초",
+      "riskyQueries": 3,
+      "apiUsage": 1523,
+      "pageViews": 245,
+      "satisfaction": 4.5
+    },
+    "kpiTarget": 100,
+    "kpiCurrent": 85,
+    "steps": [
+      {
+        "id": "step-001",
+        "name": "리드 데이터 수집",
+        "description": "CRM API에서 리드 정보를 가져옵니다",
+        "order": 1,
+        "type": "api_call"
+      },
+      {
+        "id": "step-002",
+        "name": "리드 분류",
+        "description": "AI 모델로 리드를 분류합니다",
+        "order": 2,
+        "type": "prompt"
+      },
+      {
+        "id": "step-003",
+        "name": "결과 저장",
+        "description": "분류 결과를 DB에 저장합니다",
+        "order": 3,
+        "type": "data_transform"
+      }
+    ],
+    "guardrails": {
+      "steps": [
+        {
+          "stepId": "step-002",
+          "stepName": "리드 분류",
+          "rules": [
+            { "type": "irrelevant_document", "enabled": true, "action": "warn" },
+            { "type": "hallucination", "enabled": true, "action": "block" },
+            { "type": "numerical_error", "enabled": false, "action": "warn" },
+            { "type": "sensitive_info_leak", "enabled": true, "action": "require_approval" },
+            { "type": "blocked_keyword", "enabled": true, "action": "block" }
+          ],
+          "blockedKeywords": [
+            {
+              "id": "kw-001",
+              "keyword": "경쟁사",
+              "caseSensitive": false,
+              "createdBy": "김민수",
+              "createdAt": "2025-01-20T10:00:00Z"
+            }
+          ]
+        }
+      ],
+      "globalBlockedKeywords": []
+    },
+    "permissions": {
+      "owner": "김민수",
+      "canEdit": [
+        { "type": "user", "id": "user-001", "name": "김민수", "grantedAt": "2025-01-15T09:00:00Z", "grantedBy": "system" },
+        { "type": "user", "id": "user-002", "name": "박지영", "grantedAt": "2025-01-16T10:00:00Z", "grantedBy": "김민수" },
+        { "type": "user", "id": "user-003", "name": "이영희", "grantedAt": "2025-01-15T09:00:00Z", "grantedBy": "system" }
+      ],
+      "canView": [
+        { "type": "department", "id": "dept-sales", "name": "영업팀", "grantedAt": "2025-01-15T09:00:00Z", "grantedBy": "김민수" },
+        { "type": "department", "id": "dept-exec", "name": "경영진", "grantedAt": "2025-01-15T09:00:00Z", "grantedBy": "system" }
+      ]
+    },
+    "governanceAttributes": {
+      "dataSensitivity": "low",
+      "hasExternalIntegration": true,
+      "hasAutoApproval": false,
+      "hasPiiAccess": false,
+      "queryType": "read-only"
+    },
+    "policies": [
+      { "policyId": "pol-001", "assignedAt": "2025-01-15T09:00:00Z", "assignedBy": "김민수", "status": "active" }
+    ],
+    "versionHistory": [
+      {
+        "version": "1.2.0",
+        "commitMessage": "리드 분류 정확도 개선",
+        "author": "김민수",
+        "timestamp": "2025-01-30T14:30:00Z",
+        "changes": ["AI 모델 업데이트", "분류 기준 개선"]
+      },
+      {
+        "version": "1.1.0",
+        "commitMessage": "자동 이메일 발송 기능 추가",
+        "author": "김민수",
+        "timestamp": "2025-01-25T11:15:00Z",
+        "changes": ["Email Service 연동", "템플릿 생성"]
+      },
+      {
+        "version": "1.0.0",
+        "commitMessage": "초기 배포",
+        "author": "김민수",
+        "timestamp": "2025-01-15T09:00:00Z",
+        "changes": ["리드 분류 기본 기능 구현"]
+      }
+    ]
+  },
+  "wf-002": {
+    "id": "wf-002",
+    "title": "계약서 리뷰 자동화",
+    "description": "계약서를 AI가 검토하고 리스크 요소를 추출",
+    "providingUser": "이서준",
+    "domainOwner": "최유진",
+    "department": "법무팀",
+    "status": "deployed",
+    "riskLevel": "high",
+    "createdAt": "2025-01-10T10:00:00Z",
+    "updatedAt": "2025-01-28T16:45:00Z",
+    "lastModified": "2025-01-28T16:45:00Z",
+    "version": "2.0.1",
+    "purpose": "계약서 리뷰 시간 단축 및 리스크 발견율 향상",
+    "kpi": "계약서 리뷰 시간 50% 단축",
+    "dataSources": ["계약서 문서 DB", "법률 데이터베이스"],
+    "rubric": "리스크 발견율 95% 이상, False Positive 10% 이하",
+    "stats": {
+      "totalRuns": 892,
+      "successRate": 95.2,
+      "avgResponseTime": "8.5초",
+      "riskyQueries": 12,
+      "apiUsage": 892,
+      "pageViews": 156,
+      "satisfaction": 4.3
+    },
+    "kpiTarget": 100,
+    "kpiCurrent": 92,
+    "steps": [
+      {
+        "id": "step-004",
+        "name": "계약서 문서 분석",
+        "description": "계약서 PDF를 파싱하고 내용을 추출합니다",
+        "order": 1,
+        "type": "data_transform"
+      },
+      {
+        "id": "step-005",
+        "name": "리스크 요소 탐지",
+        "description": "AI 모델로 리스크 요소를 탐지합니다",
+        "order": 2,
+        "type": "prompt"
+      },
+      {
+        "id": "step-006",
+        "name": "리뷰 리포트 생성",
+        "description": "리스크 분석 리포트를 생성합니다",
+        "order": 3,
+        "type": "data_transform"
+      }
+    ],
+    "guardrails": {
+      "steps": [
+        {
+          "stepId": "step-005",
+          "stepName": "리스크 요소 탐지",
+          "rules": [
+            { "type": "irrelevant_document", "enabled": true, "action": "warn" },
+            { "type": "hallucination", "enabled": true, "action": "require_approval" },
+            { "type": "numerical_error", "enabled": true, "action": "warn" },
+            { "type": "sensitive_info_leak", "enabled": true, "action": "block" },
+            { "type": "blocked_keyword", "enabled": false, "action": "block" }
+          ],
+          "blockedKeywords": []
+        }
+      ],
+      "globalBlockedKeywords": []
+    },
+    "permissions": {
+      "owner": "이서준",
+      "canEdit": [
+        { "type": "user", "id": "user-004", "name": "이서준", "grantedAt": "2025-01-10T10:00:00Z", "grantedBy": "system" },
+        { "type": "user", "id": "user-005", "name": "최유진", "grantedAt": "2025-01-10T10:00:00Z", "grantedBy": "system" }
+      ],
+      "canView": [
+        { "type": "department", "id": "dept-legal", "name": "법무팀", "grantedAt": "2025-01-10T10:00:00Z", "grantedBy": "이서준" },
+        { "type": "department", "id": "dept-exec", "name": "경영진", "grantedAt": "2025-01-10T10:00:00Z", "grantedBy": "system" }
+      ]
+    },
+    "governanceAttributes": {
+      "dataSensitivity": "high",
+      "hasExternalIntegration": false,
+      "hasAutoApproval": true,
+      "hasPiiAccess": true,
+      "queryType": "write"
+    },
+    "policies": [
+      { "policyId": "pol-002", "assignedAt": "2025-01-10T10:00:00Z", "assignedBy": "이서준", "status": "active" },
+      { "policyId": "pol-003", "assignedAt": "2025-01-12T14:00:00Z", "assignedBy": "이서준", "status": "active" }
+    ],
+    "versionHistory": [
+      {
+        "version": "2.0.1",
+        "commitMessage": "긴급 버그 수정",
+        "author": "이서준",
+        "timestamp": "2025-01-28T16:45:00Z",
+        "changes": ["PII 마스킹 오류 수정"]
+      },
+      {
+        "version": "2.0.0",
+        "commitMessage": "메이저 업데이트: 리스크 분석 개선",
+        "author": "이서준",
+        "timestamp": "2025-01-27T14:00:00Z",
+        "changes": ["AI 모델 전면 교체", "리스크 카테고리 확장"]
+      },
+      {
+        "version": "1.9.0",
+        "commitMessage": "자동 승인 기능 추가",
+        "author": "이서준",
+        "timestamp": "2025-01-20T10:30:00Z",
+        "changes": ["저위험 계약서 자동 승인 로직"]
+      }
+    ]
+  },
+  "wf-003": {
+    "id": "wf-003",
+    "title": "고객 문의 자동 응답",
+    "description": "고객 문의를 분석하고 자동으로 답변 생성",
+    "providingUser": "정하은",
+    "domainOwner": "강민호",
+    "department": "고객지원팀",
+    "status": "development",
+    "riskLevel": "medium",
+    "createdAt": "2025-02-01T08:00:00Z",
+    "updatedAt": "2025-02-01T12:00:00Z",
+    "lastModified": "2025-02-01T12:00:00Z",
+    "version": "0.3.0",
+    "purpose": "고객 문의 응답 시간 단축 및 만족도 향상",
+    "kpi": "평균 응답 시간 30분 이내",
+    "dataSources": ["고객 문의 DB", "FAQ 데이터베이스"],
+    "rubric": "응답 정확도 85% 이상, 고객 만족도 4점 이상",
+    "stats": {
+      "totalRuns": 234,
+      "successRate": 87.3,
+      "avgResponseTime": "5.1초",
+      "riskyQueries": 6,
+      "apiUsage": 234,
+      "pageViews": 89,
+      "satisfaction": 3.8
+    },
+    "kpiTarget": 100,
+    "kpiCurrent": 45,
+    "steps": [
+      {
+        "id": "step-007",
+        "name": "문의 분류",
+        "description": "고객 문의를 카테고리별로 분류합니다",
+        "order": 1,
+        "type": "prompt"
+      },
+      {
+        "id": "step-008",
+        "name": "답변 생성",
+        "description": "FAQ DB를 참조하여 답변을 생성합니다",
+        "order": 2,
+        "type": "prompt"
+      },
+      {
+        "id": "step-009",
+        "name": "답변 전송",
+        "description": "생성된 답변을 고객에게 전송합니다",
+        "order": 3,
+        "type": "api_call"
+      }
+    ],
+    "guardrails": {
+      "steps": [
+        {
+          "stepId": "step-008",
+          "stepName": "답변 생성",
+          "rules": [
+            { "type": "irrelevant_document", "enabled": true, "action": "warn" },
+            { "type": "hallucination", "enabled": true, "action": "warn" },
+            { "type": "numerical_error", "enabled": true, "action": "warn" },
+            { "type": "sensitive_info_leak", "enabled": true, "action": "block" },
+            { "type": "blocked_keyword", "enabled": true, "action": "block" }
+          ],
+          "blockedKeywords": [
+            { "id": "kw-002", "keyword": "환불", "caseSensitive": false, "createdBy": "강민호", "createdAt": "2025-02-01T09:00:00Z" },
+            { "id": "kw-003", "keyword": "소송", "caseSensitive": false, "createdBy": "강민호", "createdAt": "2025-02-01T09:00:00Z" }
+          ]
+        }
+      ],
+      "globalBlockedKeywords": []
+    },
+    "permissions": {
+      "owner": "정하은",
+      "canEdit": [
+        { "type": "user", "id": "user-006", "name": "정하은", "grantedAt": "2025-02-01T08:00:00Z", "grantedBy": "system" },
+        { "type": "user", "id": "user-007", "name": "강민호", "grantedAt": "2025-02-01T08:00:00Z", "grantedBy": "system" }
+      ],
+      "canView": [
+        { "type": "department", "id": "dept-cs", "name": "고객지원팀", "grantedAt": "2025-02-01T08:00:00Z", "grantedBy": "정하은" }
+      ]
+    },
+    "governanceAttributes": {
+      "dataSensitivity": "medium",
+      "hasExternalIntegration": true,
+      "hasAutoApproval": true,
+      "hasPiiAccess": false,
+      "queryType": "write"
+    },
+    "policies": [
+      { "policyId": "pol-004", "assignedAt": "2025-02-01T08:00:00Z", "assignedBy": "정하은", "status": "active" }
+    ],
+    "versionHistory": [
+      {
+        "version": "0.3.0",
+        "commitMessage": "FAQ 데이터베이스 연동",
+        "author": "정하은",
+        "timestamp": "2025-02-01T12:00:00Z",
+        "changes": ["FAQ DB 연동", "답변 정확도 개선"]
+      },
+      {
+        "version": "0.2.0",
+        "commitMessage": "기본 답변 생성 기능 구현",
+        "author": "정하은",
+        "timestamp": "2025-02-01T10:00:00Z",
+        "changes": ["AI 답변 생성 로직"]
+      },
+      {
+        "version": "0.1.0",
+        "commitMessage": "프로젝트 초기화",
+        "author": "정하은",
+        "timestamp": "2025-02-01T08:00:00Z",
+        "changes": ["기본 구조 설정"]
+      }
+    ]
+  }
+}

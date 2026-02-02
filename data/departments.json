@@ -1,0 +1,74 @@
+[
+  {
+    "id": "dept-sales",
+    "name": "영업팀",
+    "members": [
+      {
+        "id": "user-001",
+        "name": "김민수",
+        "email": "kim@example.com",
+        "role": "사원"
+      },
+      {
+        "id": "user-002",
+        "name": "박지영",
+        "email": "park@example.com",
+        "role": "대리"
+      },
+      {
+        "id": "user-003",
+        "name": "이영희",
+        "email": "lee@example.com",
+        "role": "팀장"
+      }
+    ]
+  },
+  {
+    "id": "dept-legal",
+    "name": "법무팀",
+    "members": [
+      {
+        "id": "user-004",
+        "name": "이서준",
+        "email": "seo@example.com",
+        "role": "사원"
+      },
+      {
+        "id": "user-005",
+        "name": "최유진",
+        "email": "choi@example.com",
+        "role": "팀장"
+      }
+    ]
+  },
+  {
+    "id": "dept-cs",
+    "name": "고객지원팀",
+    "members": [
+      {
+        "id": "user-006",
+        "name": "정하은",
+        "email": "jung@example.com",
+        "role": "사원"
+      },
+      {
+        "id": "user-007",
+        "name": "강민호",
+        "email": "kang@example.com",
+        "role": "팀장"
+      }
+    ]
+  },
+  {
+    "id": "dept-exec",
+    "name": "경영진",
+    "members": [
+      {
+        "id": "user-008",
+        "name": "김대표",
+        "email": "ceo@example.com",
+        "role": "대표이사"
+      }
+    ]
+  }
+]
